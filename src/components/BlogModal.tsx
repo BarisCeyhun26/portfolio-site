@@ -24,7 +24,10 @@ function markdownToHtml(markdown: string): string {
     html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 
     // Code blocks
-    html = html.replace(/```(.*?)```/gs, '<pre><code>$1</code></pre>');
+    html = html.replace(/```[\s\S]*?```/g, (match) => {
+        const code = match.replace(/```/g, '').trim();
+        return `<pre><code>${code}</code></pre>`;
+    });
 
     // Inline code
     html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
